@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="PersistenceUnitSettings">
+    <persistence-units>
+      <persistence-unit moduleName="WebTaskList" name="default" framework="JPA" ormUnit="WebTaskList:default" defaultDataSourceId="dcd8a5cc-c01e-48cf-b311-74935269169d" />
+    </persistence-units>
+  </component>
+</project>
