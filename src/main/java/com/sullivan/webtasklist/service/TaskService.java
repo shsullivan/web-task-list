@@ -75,17 +75,15 @@ public class TaskService {
      * Calls the repository for a list of all tasks in the database and prints that list to the console
      * @return a List of tasks that can be iterated over by the controller and printed to the console.
      */
-    public void findAllTasks() {
+    public List<Task> findAllTasks() {
         EntityManager em = emf.createEntityManager();
         EntityTransaction tx = em.getTransaction();
+        List<Task> tasks = null;
         try {
             tx.begin();
             TaskRepository repository = new TaskRepository(em);
-            List<Task> tasks = repository.findAll();
+            tasks = repository.findAll();
             tx.commit();
-            for (Task task : tasks) {
-                System.out.println(task);
-            }
         } catch (Exception ex) {
             if (tx != null && tx.isActive()) {
                 tx.rollback();
@@ -94,7 +92,6 @@ public class TaskService {
         } finally {
             em.close();
         }
+        return tasks;
     }
-
-
 }
