@@ -25,8 +25,49 @@ public class TaskServlet extends HttpServlet {
     }
 
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException
-    {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         var tasks = taskService.findAllTasks();
+        request.setAttribute("tasks", tasks);
+        request.getRequestDispatcher("/WEB-INF/views/tasks.jsp").forward(request,response);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
+    {
+        String action = request.getParameter("action");
+
+        if (action == null) {
+            response.sendRedirect(request.getContextPath() + "/tasks");
+            return;
+        }
+
+        switch (action) {
+            case "add":
+                handleAdd(request);
+                response.sendRedirect(request.getContextPath() + "/tasks");
+                break;
+            case "delete":
+                handleDelete(request);
+                response.sendRedirect(request.getContextPath() + "/tasks");
+                break;
+            default:
+                response.sendError(HttpServletResponse.SC_NOT_FOUND);
+        }
+    }
+
+    private void handleAdd(HttpServletRequest request) {
+
+        String description = request.getParameter("description");
+        if (description != null && !description.isBlank()) {
+            taskService.addTask(description.trim());
+        }
+    }
+    private void handleDelete(HttpServletRequest request) {
+
+        String idStr = request.getParameter("id");
+        if (idStr != null && !idStr.isBlank()) {
+            Integer id = Integer.parseInt(idStr);
+            taskService.deleteTaskById(id);
+        }
     }
 }

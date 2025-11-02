@@ -15,7 +15,7 @@ public class TaskContextListener implements ServletContextListener {
     @Override
     public void contextInitialized(ServletContextEvent event) {
         System.out.println("Initializing EMF");
-        emf = Persistence.createEntityManagerFactory("tasklist");
+        emf = Persistence.createEntityManagerFactory("myPersistenceUnit");
 
         ServletContext servletContext = event.getServletContext();
         servletContext.setAttribute("emf", emf);
